@@ -18,7 +18,7 @@ contract FlashLoanReceiver is IERC3156FlashBorrower {
     {
         assembly {
             // gas savings
-            if iszero(eq(sload(pool.slot), caller())) {
+            if iszero(eq(sload(pool.slot), caller())) { // @audit only pool contract can call this function
                 mstore(0x00, 0x48f5c3ed)
                 revert(0x1c, 0x04)
             }

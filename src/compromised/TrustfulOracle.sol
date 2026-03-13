@@ -27,12 +27,12 @@ contract TrustfulOracle is AccessControlEnumerable {
         }
         for (uint256 i = 0; i < sources.length;) {
             unchecked {
-                _grantRole(TRUSTED_SOURCE_ROLE, sources[i]);
+                _grantRole(TRUSTED_SOURCE_ROLE, sources[i]); // grant source role to all address in source array
                 ++i;
             }
         }
         if (enableInitialization) {
-            _grantRole(INITIALIZER_ROLE, msg.sender);
+            _grantRole(INITIALIZER_ROLE, msg.sender); // grant initializer role to deployer of this contract if enabled
         }
     }
 

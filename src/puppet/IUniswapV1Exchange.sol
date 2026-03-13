@@ -12,7 +12,7 @@ interface IUniswapV1Exchange {
     function addLiquidity(uint256 min_liquidity, uint256 max_tokens, uint256 deadline)
         external
         payable
-        returns (uint256 out);
+        returns (uint256 out); // to add liquidity. add eth + token to the pool
     function allowance(address _owner, address _spender) external returns (uint256 out);
     function approve(address _spender, uint256 _value) external returns (bool out);
     function balanceOf(address _owner) external returns (uint256 out);
@@ -25,7 +25,7 @@ interface IUniswapV1Exchange {
     function ethToTokenTransferOutput(uint256 tokens_bought, uint256 deadline, address recipient)
         external
         returns (uint256 out);
-    function factoryAddress() external returns (address out);
+    function factoryAddress() external returns (address out); // return the factory address
     function getEthToTokenInputPrice(uint256 eth_sold) external returns (uint256 out);
     function getEthToTokenOutputPrice(uint256 tokens_bought) external returns (uint256 out);
     function getTokenToEthInputPrice(uint256 tokens_sold) external returns (uint256 out);
@@ -34,9 +34,9 @@ interface IUniswapV1Exchange {
     function removeLiquidity(uint256 amount, uint256 min_eth, uint256 min_tokens, uint256 deadline)
         external
         returns (uint256, uint256);
-    function setup(address token_addr) external;
+    function setup(address token_addr) external; // called by factory when initializing exchange
     function symbol() external returns (bytes32 out);
-    function tokenAddress() external returns (address out);
+    function tokenAddress() external returns (address out); // return token address for this exchange
     function tokenToEthSwapInput(uint256 tokens_sold, uint256 min_eth, uint256 deadline)
         external
         returns (uint256 out);

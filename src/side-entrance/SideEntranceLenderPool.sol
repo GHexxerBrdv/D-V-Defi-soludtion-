@@ -9,7 +9,7 @@ interface IFlashLoanEtherReceiver {
 }
 
 contract SideEntranceLenderPool {
-    mapping(address => uint256) public balances;
+    mapping(address => uint256) public balances; // track balances of each user
 
     error RepayFailed();
 
@@ -18,16 +18,17 @@ contract SideEntranceLenderPool {
 
     function deposit() external payable {
         unchecked {
-            balances[msg.sender] += msg.value;
+            balances[msg.sender] += msg.value; // increase caller balance by sent ether
         }
-        emit Deposit(msg.sender, msg.value);
+        emit Deposit(msg.sender, msg.value); // emit event
     }
-
+    
+    // withdraw full amount of caller's balance
     function withdraw() external {
-        uint256 amount = balances[msg.sender];
+        uint256 amount = balances[msg.sender]; // get total balance of caller
 
-        delete balances[msg.sender];
-        emit Withdraw(msg.sender, amount);
+        delete balances[msg.sender]; // delete mapping entry for caller
+        emit Withdraw(msg.sender, amount); // emit event
 
         SafeTransferLib.safeTransferETH(msg.sender, amount);
     }

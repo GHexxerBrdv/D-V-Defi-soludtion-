@@ -47,21 +47,26 @@ contract SelfiePool is IERC3156FlashLender, ReentrancyGuard {
         return 0;
     }
 
-    function flashLoan(IERC3156FlashBorrower _receiver, address _token, uint256 _amount, bytes calldata _data)
+    function flashLoan(
+        IERC3156FlashBorrower _receiver, // the receiver of tokens
+        address _token, // flashloan token this protocol is providing
+        uint256 _amount, // amount of token transfered to the receiver
+        bytes calldata _data // some call data
+    )
         external
         nonReentrant
         returns (bool)
     {
-        if (_token != address(token)) {
+        if (_token != address(token)) { // token should be the same as token of this pool
             revert UnsupportedCurrency();
         }
 
-        token.transfer(address(_receiver), _amount);
-        if (_receiver.onFlashLoan(msg.sender, _token, _amount, 0, _data) != CALLBACK_SUCCESS) {
+        token.transfer(address(_receiver), _amount); // token amount is transferred to the receiver
+        if (_receiver.onFlashLoan(msg.sender, _token, _amount, 0, _data) != CALLBACK_SUCCESS) { // callback checks
             revert CallbackFailed();
         }
 
-        if (!token.transferFrom(address(_receiver), address(this), _amount)) {
+        if (!token.transferFrom(address(_receiver), address(this), _amount)) { // pull back the tokens
             revert RepayFailed();
         }
 

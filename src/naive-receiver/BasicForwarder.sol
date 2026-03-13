@@ -80,6 +80,11 @@ contract BasicForwarder is EIP712 {
     }
 
     function getDataHash(Request memory request) public pure returns (bytes32) {
+        // as shown in EIP712 the hashStruct should looklike 
+        // hashStruct = keccak256(
+        //      typeHash, -> keccak256(the type of struct)
+        //      encodeData(struct)
+        // )
         return keccak256(
             abi.encode(
                 _REQUEST_TYPEHASH,

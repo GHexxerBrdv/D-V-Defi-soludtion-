@@ -9,7 +9,7 @@ import {DamnValuableToken} from "../DamnValuableToken.sol";
 contract TrusterLenderPool is ReentrancyGuard {
     using Address for address;
 
-    DamnValuableToken public immutable token;
+    DamnValuableToken public immutable token; // represents the protocol token
 
     error RepayFailed();
 
@@ -22,15 +22,15 @@ contract TrusterLenderPool is ReentrancyGuard {
         nonReentrant
         returns (bool)
     {
-        uint256 balanceBefore = token.balanceOf(address(this));
+        uint256 balanceBefore = token.balanceOf(address(this)); // balance check before the token leaves the pool
 
-        token.transfer(borrower, amount);
+        token.transfer(borrower, amount); // borrower get tokens 
         target.functionCall(data);
 
-        if (token.balanceOf(address(this)) < balanceBefore) {
-            revert RepayFailed();
+        if (token.balanceOf(address(this)) < balanceBefore) { // check after the flashloan has been paid to the pool.
+            revert RepayFailed(); // revert if the pool is not repaid
         }
 
-        return true;
+        return true; // return true always
     }
 }
